@@ -20,6 +20,13 @@ public class BulletScript : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
+            GameManager manager = FindFirstObjectByType<GameManager>();
+
+            if (manager != null)
+            {
+                manager.AddKill();
+            }
+
             Destroy(other.gameObject);
             Destroy(gameObject);
         }
