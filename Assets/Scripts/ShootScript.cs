@@ -3,18 +3,21 @@ using UnityEngine;
 public class ShootScript : MonoBehaviour
 {
     public GameObject arCamera;
+    public GameObject bulletPrefab;
+
+    [Header("Bullet Settings")]
+    public float bulletSpawnDistance = 0.5f;
 
     public void Shoot()
     {
-        RaycastHit hit;
-        
-        if(Physics.Raycast(arCamera.transform.position, arCamera.transform.forward, out hit))
-        {
-            if(hit.transform.name == "Enemy1(Clone)" || hit.transform.name == "Enemy2(Clone)" || hit.transform.name == "Enemy3(Clone)")
-            {
-                Destroy(hit.transform.gameObject);
-            }
-        }
+        Vector3 spawnPosition = arCamera.transform.position +
+                                arCamera.transform.forward * bulletSpawnDistance;
+
+        GameObject bullet = Instantiate(
+            bulletPrefab,
+            spawnPosition,
+            arCamera.transform.rotation
+        );
     }
 
 
