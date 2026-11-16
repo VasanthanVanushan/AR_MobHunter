@@ -44,6 +44,8 @@ public class SpawnScript : MonoBehaviour
 
     IEnumerator StartSpawning()
     {
+        SpawnEnemies();
+        
         while (true)
         {
             yield return new WaitForSeconds(spawnInterval);

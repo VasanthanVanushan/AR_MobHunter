@@ -1,6 +1,7 @@
-
+using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -22,6 +23,12 @@ public class PlayerHealth : MonoBehaviour
      [Header("MedKit Settings")]
     public int medKitHealth = 50;
 
+    [Header("Screen Effects")]
+    public Image bloodScreen;
+    public float fadeInDuration = 0.2f;
+    public float fadeOutDuration = 0.8f;
+    private Coroutine currentEffect;
+
     private void Start()
     {
         currentHealth = maxHealth;
@@ -30,6 +37,8 @@ public class PlayerHealth : MonoBehaviour
         {
             gameOverUI.SetActive(false);
         }
+
+        SetOverlayAlpha(bloodScreen, 0);
 
         UpdateHealthUI();
     }
@@ -45,6 +54,8 @@ public class PlayerHealth : MonoBehaviour
         Debug.Log("Player HP: " + currentHealth);
 
         UpdateHealthUI();
+
+        PlayScreenEffect(bloodScreen);
 
         if (currentHealth <= 0)
         {
@@ -77,6 +88,76 @@ public class PlayerHealth : MonoBehaviour
         // Destroy collected MedKit
         Destroy(medKit);
     }
+
+    private void PlayScreenEffect(Image screen)
+    {
+        if (screen == null)
+            return;
+
+        if (currentEffect != null)
+            StopCoroutine(currentEffect);
+
+        currentEffect = StartCoroutine(FadeEffect(screen));
+    }
+
+
+     private IEnumerator FadeEffect(Image screen)
+    {
+        Color color = screen.color;
+
+        // Fade IN
+        float timer = 0f;
+
+        while (timer < fadeInDuration)
+        {
+            timer += Time.unscaledDeltaTime;
+
+            color.a = Mathf.Lerp(
+                0f,
+                0.45f,
+                timer / fadeInDuration
+            );
+
+            screen.color = color;
+            yield return null;
+        }
+
+        color.a = 0.45f;
+        screen.color = color;
+
+        // Fade OUT
+        timer = 0f;
+
+        while (timer < fadeOutDuration)
+        {
+            timer += Time.unscaledDeltaTime;
+
+            color.a = Mathf.Lerp(
+                0.45f,
+                0f,
+                timer / fadeOutDuration
+            );
+
+            screen.color = color;
+            yield return null;
+        }
+
+        color.a = 0f;
+        screen.color = color;
+
+        currentEffect = null;
+    }
+
+    private void SetOverlayAlpha(Image screen, float alpha)
+    {
+        if (screen == null)
+            return;
+
+        Color color = screen.color;
+        color.a = alpha;
+        screen.color = color;
+    }
+
 
 
     private void UpdateHealthUI()
