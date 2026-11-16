@@ -1,13 +1,17 @@
 
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class RadarManager : MonoBehaviour
 {
     [Header("References")]
     public Transform arCamera;
     public RectTransform radarArea;
+
+    [Header("Radar Dot Prefabs")]
     public GameObject enemyDotPrefab;
+    public GameObject medKitDotPrefab;
 
     [Header("Radar Settings")]
     public float radarRange = 30f;
@@ -23,9 +27,10 @@ public class RadarManager : MonoBehaviour
 
     void UpdateRadar()
     {
-        if (arCamera == null) return;
+        if (arCamera == null || radarArea == null)
+            return;
 
-        // Remove dots for destroyed enemies
+        // Remove dots for destroyed targets
         List<RadarTarget> removed = new List<RadarTarget>();
 
         foreach (var pair in dots)
@@ -42,19 +47,28 @@ public class RadarManager : MonoBehaviour
             dots.Remove(target);
         }
 
-        // Update active enemy positions
+        // Update active target positions
         foreach (RadarTarget target in RadarTarget.ActiveTargets)
         {
-            if (target == null) continue;
+            if (target == null)
+                continue;
 
             if (!dots.ContainsKey(target))
             {
-                GameObject dot = Instantiate(
-                    enemyDotPrefab, radarArea);
+                GameObject prefab = target.targetType ==
+                    RadarTarget.TargetType.Enemy
+                    ? enemyDotPrefab
+                    : medKitDotPrefab;
+
+                if (prefab == null)
+                    continue;
+
+                GameObject dot = Instantiate(prefab, radarArea);
 
                 dots.Add(
                     target,
-                    dot.GetComponent<RectTransform>());
+                    dot.GetComponent<RectTransform>()
+                );
             }
 
             // Calculate position relative to camera direction
@@ -76,9 +90,10 @@ public class RadarManager : MonoBehaviour
             radarPosition =
                 radarPosition / radarRange * radarRadius;
 
-            // Keep dots inside the radar
+            // Keep dots inside radar
             radarPosition = Vector2.ClampMagnitude(
-                radarPosition, radarRadius);
+                radarPosition, radarRadius
+            );
 
             dots[target].anchoredPosition = radarPosition;
         }

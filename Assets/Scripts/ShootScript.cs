@@ -16,7 +16,8 @@ public class ShootScript : MonoBehaviour
         GameObject bullet = Instantiate(
             bulletPrefab,
             spawnPosition,
-            arCamera.transform.rotation
+            arCamera.transform.rotation,
+            transform
         );
     }
 

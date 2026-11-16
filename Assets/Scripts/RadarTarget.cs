@@ -4,6 +4,14 @@ using UnityEngine;
 
 public class RadarTarget : MonoBehaviour
 {
+    public enum TargetType
+    {
+        Enemy,
+        MedKit
+    }
+
+    public TargetType targetType;
+
     public static List<RadarTarget> ActiveTargets =
         new List<RadarTarget>();
 

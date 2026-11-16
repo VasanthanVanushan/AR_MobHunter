@@ -45,7 +45,7 @@ public class SpawnScript : MonoBehaviour
     IEnumerator StartSpawning()
     {
         SpawnEnemies();
-        
+
         while (true)
         {
             yield return new WaitForSeconds(spawnInterval);
@@ -95,7 +95,7 @@ public class SpawnScript : MonoBehaviour
             // Make the bird initially face the player
             Quaternion spawnRotation = Quaternion.LookRotation(-direction,Vector3.up);
 
-            Instantiate(enemyPrefab,spawnPosition,spawnRotation);
+            Instantiate(enemyPrefab,spawnPosition,spawnRotation,transform);
         }
 
         Debug.Log("360-degree enemy wave spawned!");
