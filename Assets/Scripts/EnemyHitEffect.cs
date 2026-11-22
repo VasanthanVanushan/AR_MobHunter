@@ -23,10 +23,11 @@ public class EnemyHitEffect : MonoBehaviour
         }
     }
 
-    public void Hit()
+    public bool Hit()
     {
+        // Prevent multiple hits from registering as multiple kills
         if (isHit)
-            return;
+            return false;
 
         isHit = true;
 
@@ -57,19 +58,16 @@ public class EnemyHitEffect : MonoBehaviour
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
 
-            // Fall downward
             rb.AddForce(
                 Vector3.down * downwardForce,
                 ForceMode.Impulse
             );
 
-            // Slight forward movement
             rb.AddForce(
                 transform.forward * forwardForce,
                 ForceMode.Impulse
             );
 
-            // Random rotation
             Vector3 randomTorque = new Vector3(
                 Random.Range(-1f, 1f),
                 Random.Range(-1f, 1f),
@@ -83,5 +81,8 @@ public class EnemyHitEffect : MonoBehaviour
         }
 
         Destroy(gameObject, destroyDelay);
+
+        // Confirm that this enemy was successfully hit for the first time
+        return true;
     }
 }
