@@ -9,9 +9,7 @@ public class ShootScript : MonoBehaviour
     public float bulletSpawnDistance = 0.5f;
     public float shootDistance = 100f;
 
-    [Header("Trail Effect")]
-    public BulletTrailEffect trailEffect;
-
+    
     public void Shoot()
     {
         Vector3 startPosition = arCamera.transform.position + arCamera.transform.forward * bulletSpawnDistance;
@@ -33,13 +31,15 @@ public class ShootScript : MonoBehaviour
                     manager.AddKill();
                 }
 
-                Destroy(hit.transform.gameObject);
+                EnemyHitEffect enemyEffect = hit.transform.GetComponent<EnemyHitEffect>();
+
+                if (enemyEffect != null)
+                {
+                    enemyEffect.Hit();
+                }
             }
         }
 
-        if (trailEffect != null)
-        {
-            trailEffect.ShowTrail(startPosition, endPosition);
-        }
+       
     }
 }

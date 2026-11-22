@@ -2057,7 +2057,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lineRenderer: {fileID: 1478261096}
-  trailDuration: 0.05
+  trailDuration: 0.04
 --- !u!120 &1478261096
 LineRenderer:
   serializedVersion: 2
@@ -2114,7 +2114,7 @@ LineRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.38861847
+        value: 0.10244732
         inSlope: 0
         outSlope: 0
         tangentMode: 0

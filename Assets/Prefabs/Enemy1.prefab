@@ -145,6 +145,7 @@ GameObject:
   - component: {fileID: -4844044139412236389}
   - component: {fileID: 7558380874843249707}
   - component: {fileID: 2897377349457855594}
+  - component: {fileID: 9050512137488164329}
   m_Layer: 0
   m_Name: Enemy1
   m_TagString: Enemy
@@ -266,6 +267,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetType: 0
+--- !u!114 &9050512137488164329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4421242080183755912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 640ae1749799ea74489b8eb379d96642, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  downwardForce: 4
+  forwardForce: 1
+  rotationForce: 6
+  destroyDelay: 2
 --- !u!1 &4437933104751678171
 GameObject:
   m_ObjectHideFlags: 0

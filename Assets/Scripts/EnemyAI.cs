@@ -13,10 +13,10 @@ public class EnemyAI : MonoBehaviour
     private PlayerHealth playerHealth;
 
     private bool hasAttacked = false;
+    private bool isDead = false;
 
     private void Start()
     {
-        // Find the Player (AR Camera)
         GameObject playerObject =
             GameObject.FindGameObjectWithTag("Player");
 
@@ -35,7 +35,7 @@ public class EnemyAI : MonoBehaviour
 
     private void Update()
     {
-        if (player == null || hasAttacked)
+        if (isDead || player == null || hasAttacked)
             return;
 
         if (playerHealth != null && playerHealth.IsGameOver)
@@ -46,15 +46,12 @@ public class EnemyAI : MonoBehaviour
 
     private void MoveTowardsPlayer()
     {
-        // Get direction towards player
         Vector3 direction = player.position - transform.position;
 
-        // Prevent vertical movement
         direction.y = 0f;
 
         if (direction.sqrMagnitude > 0.01f)
         {
-            // Rotate towards player
             Quaternion targetRotation =
                 Quaternion.LookRotation(direction);
 
@@ -64,15 +61,20 @@ public class EnemyAI : MonoBehaviour
                 5f * Time.deltaTime
             );
 
-            // Move towards player
             transform.position +=
                 direction.normalized * moveSpeed * Time.deltaTime;
         }
     }
 
+    public void StopMovement()
+    {
+        isDead = true;
+        enabled = false;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        if (hasAttacked)
+        if (isDead || hasAttacked)
             return;
 
         PlayerHealth health =
@@ -84,9 +86,8 @@ public class EnemyAI : MonoBehaviour
 
             health.TakeDamage(damage);
 
-            Debug.Log("Enemy collided with Player! Damage: " + damage);
+            Debug.Log("Enemy collided with Player!");
 
-            // Destroy enemy after attacking
             Destroy(gameObject);
         }
     }
