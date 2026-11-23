@@ -11,13 +11,10 @@ public class ShootScript : MonoBehaviour
 
     public void Shoot()
     {
-        Vector3 startPosition = arCamera.transform.position +
-                                arCamera.transform.forward * bulletSpawnDistance;
+        Vector3 startPosition = arCamera.transform.position + arCamera.transform.forward * bulletSpawnDistance;
 
-        Instantiate(
-            bulletPrefab,
-            startPosition,
-            arCamera.transform.rotation
-        );
+        AudioManager.Instance.PlayShootSound();
+
+        Instantiate(bulletPrefab,startPosition,arCamera.transform.rotation);
     }
 }

@@ -52,8 +52,7 @@ public class BulletScript : MonoBehaviour
         if (hasHit || rb == null)
             return;
 
-        Vector3 movement =
-            rb.linearVelocity * Time.fixedDeltaTime;
+        Vector3 movement = rb.linearVelocity * Time.fixedDeltaTime;
 
         float distance = movement.magnitude;
 
@@ -65,17 +64,11 @@ public class BulletScript : MonoBehaviour
         RaycastHit hit;
 
         // Check the entire bullet movement path
-        if (Physics.SphereCast(
-            transform.position,
-            bulletRadius,
-            direction,
-            out hit,
-            distance,
-            Physics.AllLayers,
-            QueryTriggerInteraction.Collide))
+        if (Physics.SphereCast(transform.position,bulletRadius,direction,out hit,distance,Physics.AllLayers,QueryTriggerInteraction.Collide))
         {
-            EnemyHitEffect enemyEffect =
-                hit.collider.GetComponentInParent<EnemyHitEffect>();
+            AudioManager.Instance.PlayEnemyHitSound();
+            
+            EnemyHitEffect enemyEffect = hit.collider.GetComponentInParent<EnemyHitEffect>();
 
             if (enemyEffect != null)
             {

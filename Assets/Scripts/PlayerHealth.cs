@@ -48,6 +48,8 @@ public class PlayerHealth : MonoBehaviour
         if (isGameOver)
             return;
 
+        AudioManager.Instance.PlayPlayerHurtSound();
+
         currentHealth -= damage;
         currentHealth = Mathf.Max(currentHealth, 0);
 
@@ -171,6 +173,8 @@ public class PlayerHealth : MonoBehaviour
     private void GameOver()
     {
         isGameOver = true;
+
+        AudioManager.Instance.PlayGameOverSound();
 
         Debug.Log("GAME OVER!");
 

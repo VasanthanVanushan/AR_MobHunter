@@ -206,6 +206,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 1
   damage: 25
+  soundDistance: 7.5
 --- !u!54 &-4844044139412236389
 Rigidbody:
   m_ObjectHideFlags: 0
