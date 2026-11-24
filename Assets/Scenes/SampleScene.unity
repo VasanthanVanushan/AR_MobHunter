@@ -234,7 +234,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -400, y: 300}
+  m_AnchoredPosition: {x: -430, y: 330}
   m_SizeDelta: {x: 500, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &10669188
@@ -1086,7 +1086,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 280, y: 225}
+  m_AnchoredPosition: {x: 280, y: 260}
   m_SizeDelta: {x: 350, y: 350}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &784259476
@@ -2729,6 +2729,8 @@ MonoBehaviour:
   arCamera: {fileID: 1852789063}
   enemies:
   - {fileID: 4421242080183755912, guid: ab67a07b6047b734baab2c1837aebbf9, type: 3}
+  - {fileID: 4323246502310283535, guid: aac07fdd0f664794c98d0be42f35c81d, type: 3}
+  - {fileID: 8087192376266035427, guid: 930f3c87dfbc70140aa467d74bb64dcf, type: 3}
   spawnInterval: 8.5
   enemiesPerWave: 2
   minSpawnDistance: 12
@@ -4139,6 +4141,7 @@ MonoBehaviour:
   shootSound: {fileID: 8300000, guid: c669c7dbe675dbb49a81ecbf392c3521, type: 3}
   enemyHitSound: {fileID: 8300000, guid: fc361fe4566580642bc291e9e00fd40d, type: 3}
   birdSound: {fileID: 8300000, guid: 38a4d41ca9f4be7409edfa2e751804c0, type: 3}
+  healUpSound: {fileID: 8300000, guid: 965d4c1fa7aff054cb324d8657da94df, type: 3}
   playerHurtSound: {fileID: 8300000, guid: 4847b182f7d492c4db2b85f1b02e08d2, type: 3}
   gameOverSound: {fileID: 8300000, guid: 4d0cf1e09af0f344b836db9586577dc3, type: 3}
   bgmSource: {fileID: 2066529341}

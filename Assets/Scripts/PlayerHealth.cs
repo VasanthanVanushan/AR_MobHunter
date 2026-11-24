@@ -83,6 +83,8 @@ public class PlayerHealth : MonoBehaviour
         // Increase HP by 50, but never exceed maximum HP
         currentHealth = Mathf.Min(currentHealth + medKitHealth, maxHealth);
 
+        AudioManager.Instance.PlayHealUpSound();
+
         Debug.Log("MedKit Collected! Player HP: " + currentHealth);
 
         UpdateHealthUI();

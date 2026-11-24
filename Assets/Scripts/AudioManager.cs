@@ -14,6 +14,8 @@ public class AudioManager : MonoBehaviour
     public AudioClip shootSound;
     public AudioClip enemyHitSound;
     public AudioClip birdSound;
+    public AudioClip healUpSound;
+
     public AudioClip playerHurtSound;
     public AudioClip gameOverSound;
 
@@ -117,6 +119,11 @@ public class AudioManager : MonoBehaviour
     {
         if (!isGameOver)
             PlaySFX(playerHurtSound);
+    }
+
+    public void PlayHealUpSound()
+    {
+        PlaySFX(healUpSound);
     }
 
     // Game over
