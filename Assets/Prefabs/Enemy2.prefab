@@ -1097,9 +1097,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 395360bb0c9bd2a479691165ef0a9187, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 1.5
+  moveSpeed: 1
   damage: 25
-  soundDistance: 8
+  soundDistance: 7.5
 --- !u!54 &4241081945119588787
 Rigidbody:
   m_ObjectHideFlags: 0
